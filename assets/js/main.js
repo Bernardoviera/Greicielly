@@ -1,88 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-  initTestimonialCarousel();
   initFaqAccordion();
   initCheckoutTracking();
   initStickyCta();
+  initOfferViewTracking();
 });
-
-function initTestimonialCarousel() {
-  const carousel = document.getElementById('testimonialCarousel');
-  const dotsWrap = document.getElementById('testimonialDots');
-  if (!carousel || !dotsWrap) return;
-
-  const slides = Array.from(carousel.querySelectorAll('.testimonial-slide'));
-  if (slides.length === 0) return;
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = 0;
-  let timer = null;
-  let userPaused = false;
-  let hovering = false;
-  let focused = false;
-
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'testimonials__dot';
-    dot.setAttribute('aria-label', `Depoimento ${i + 1}`);
-    if (i === 0) {
-      dot.classList.add('is-active');
-      dot.setAttribute('aria-current', 'true');
-    }
-    dot.addEventListener('click', () => {
-      goToSlide(i);
-      syncAutoplay();
-    });
-    dotsWrap.appendChild(dot);
-  });
-
-  const dots = Array.from(dotsWrap.children);
-
-  function goToSlide(index) {
-    slides[current].classList.remove('is-active');
-    dots[current].classList.remove('is-active');
-    dots[current].removeAttribute('aria-current');
-    current = (index + slides.length) % slides.length;
-    slides[current].classList.add('is-active');
-    dots[current].classList.add('is-active');
-    dots[current].setAttribute('aria-current', 'true');
-  }
-
-  function syncAutoplay() {
-    clearInterval(timer);
-    timer = null;
-    if (reduceMotion || userPaused || hovering || focused) return;
-    timer = setInterval(() => goToSlide(current + 1), 6000);
-  }
-
-  if (!reduceMotion) {
-    const pause = document.createElement('button');
-    pause.type = 'button';
-    pause.className = 'testimonials__pause';
-    pause.setAttribute('aria-label', 'Pausar troca automática dos depoimentos');
-    pause.addEventListener('click', () => {
-      userPaused = !userPaused;
-      pause.classList.toggle('is-paused', userPaused);
-      pause.setAttribute('aria-label', userPaused
-        ? 'Retomar troca automática dos depoimentos'
-        : 'Pausar troca automática dos depoimentos');
-      syncAutoplay();
-    });
-    dotsWrap.appendChild(pause);
-  }
-
-  // Só o mouse pausa por hover: no toque, o mouseenter emulado nunca "sai".
-  carousel.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'mouse') { hovering = true; syncAutoplay(); }
-  });
-  carousel.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'mouse') { hovering = false; syncAutoplay(); }
-  });
-  dotsWrap.addEventListener('focusin', () => { focused = true; syncAutoplay(); });
-  dotsWrap.addEventListener('focusout', () => { focused = false; syncAutoplay(); });
-
-  syncAutoplay();
-}
 
 function initFaqAccordion() {
   const items = document.querySelectorAll('.faq-item');
@@ -137,4 +58,19 @@ function initStickyCta() {
     bar.classList.toggle('is-visible', onScreen.size === 0);
   });
   watched.forEach(el => observer.observe(el));
+}
+
+// Avisa o Meta Pixel (uma vez) quando a pessoa chega até a oferta:
+// mostra quantas pessoas viram o preço completo, além de quem clicou.
+function initOfferViewTracking() {
+  const offer = document.querySelector('.offer');
+  if (!offer || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'ViewContent', { content_name: 'Oferta Mamãe Nutre', value: 47, currency: 'BRL' });
+    }
+    observer.disconnect();
+  }, { threshold: 0.4 });
+  observer.observe(offer);
 }
