@@ -17,9 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/img/mockup-hero.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/poppins-latin-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-latin-var.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <!-- Meta Pixel Code -->
 <script>
@@ -49,7 +48,7 @@ src="https://www.facebook.com/tr?id=2623876375001335&ev=PageView&noscript=1"
     <h1 class="hero__title"><span class="destaque">14 PROTOCOLOS QUE AUMENTAM SUA PRODUÇÃO</span> DE LEITE MATERNO,</h1>
     <p class="hero__subtitle">mesmo que você ache que seu corpo não produz o suficiente.</p>
     <img class="hero__mockup" src="assets/img/mockup-hero.webp" width="1067" height="906" alt="Mockup do app Mamãe Nutre" loading="eager" fetchpriority="high">
-    <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta btn--block hero__cta">QUERO PRODUZIR MAIS LEITE AGORA</a>
+    <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta btn--block hero__cta">QUERO MAIS LEITE AGORA</a>
     <p class="hero__price">Por apenas <strong>R$47</strong>, pagamento único e acesso imediato no celular</p>
     <p class="hero__desc">Protocolos passo a passo, receitas e chás pra você produzir mais leite, amanhecer sem dor e parar de sentir que está falhando com o seu bebê.</p>
   </div>
@@ -86,11 +85,9 @@ src="https://www.facebook.com/tr?id=2623876375001335&ev=PageView&noscript=1"
 
 <!-- APRESENTANDO -->
 <section class="intro">
-  <p class="intro__eyebrow">APRESENTANDO</p>
-  <p class="intro__desc">O app com o guia completo de protocolos para aumentar sua<br class="only-desktop"> produção de leite materno, organizado, testado e direto ao ponto.</p>
-  <div class="intro__divider" role="presentation"></div>
+  <h2 class="intro__title">Mamãe Nutre: o protocolo certo pra cada situação, no seu celular</h2>
   <img class="intro__mockup" src="assets/img/mockup-app.webp" width="1195" height="985" alt="App Mamãe Nutre - tela inicial" loading="lazy" decoding="async">
-  <p class="intro__note">Não é um curso com 40 aulas pra assistir.<br>Não é um PDF de 80 páginas pra ler.</p>
+  <p class="intro__note">Não é curso de 40 aulas nem PDF de 80 páginas. É abrir, achar a sua situação e seguir o passo a passo.</p>
 </section>
 
 <!-- O QUE VOCÊ RECEBE / PROTOCOLOS -->
@@ -184,7 +181,7 @@ src="https://www.facebook.com/tr?id=2623876375001335&ev=PageView&noscript=1"
   <div class="mid-offer">
     <p class="mid-offer__text">Os 14 protocolos, as receitas, os chás e os 2 bônus por <strong>R$47</strong>.</p>
     <p class="mid-offer__compare">Menos do que uma lata de fórmula, e o acesso é seu pra sempre.</p>
-    <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta btn--block">QUERO PRODUZIR MAIS LEITE AGORA</a>
+    <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta btn--block">QUERO MAIS LEITE AGORA</a>
   </div>
 </section>
 
@@ -208,7 +205,7 @@ src="https://www.facebook.com/tr?id=2623876375001335&ev=PageView&noscript=1"
     </div>
   </div>
   <p class="testimonials__note">Os resultados podem variar de pessoa para pessoa.</p>
-  <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta btn--block">QUERO PRODUZIR MAIS LEITE AGORA</a>
+  <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta btn--block">QUERO MAIS LEITE AGORA</a>
 </section>
 
 <!-- BÔNUS -->
@@ -260,7 +257,7 @@ src="https://www.facebook.com/tr?id=2623876375001335&ev=PageView&noscript=1"
     <p class="offer__note">Menos do que uma lata de fórmula. Preço de lançamento, por tempo limitado.</p>
     <p class="offer__payment">— PAGAMENTO ÚNICO</p>
     <p class="offer__methods">Pix, cartão em até 11x de R$5,22 ou boleto</p>
-    <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta">QUERO PRODUZIR MAIS LEITE AGORA</a>
+    <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta">QUERO MAIS LEITE AGORA</a>
     <p class="offer__trust">🔒 Compra segura &nbsp; ✅ Acesso imediato &nbsp; 💸 Garantia de 7 dias</p>
   </div>
 </section>
@@ -278,6 +275,24 @@ src="https://www.facebook.com/tr?id=2623876375001335&ev=PageView&noscript=1"
 <section class="faq">
   <h2 class="faq__title">FAQ - PERGUNTAS FREQUENTES</h2>
   <div class="faq__list">
+    <div class="faq-item">
+      <button class="faq-item__question" type="button" id="faq-q11" aria-expanded="false" aria-controls="faq-a11">
+        Sou mãe de primeira viagem. Vou conseguir seguir?
+        <span class="faq-item__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq-item__answer" id="faq-a11" role="region" aria-labelledby="faq-q11">
+        <p>Sim. Cada protocolo é um passo a passo em linguagem simples, e o Protocolo 1 (Ativação Total) mostra por onde começar. Você não precisa saber nada antes.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-item__question" type="button" id="faq-q12" aria-expanded="false" aria-controls="faq-a12">
+        Quanto tempo preciso por dia?
+        <span class="faq-item__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq-item__answer" id="faq-a12" role="region" aria-labelledby="faq-q12">
+        <p>Depende do protocolo que você escolher. Pra quem não consegue parar o dia, o Protocolo 11 (Sem Tempo) é uma rotina de 15 minutos.</p>
+      </div>
+    </div>
     <div class="faq-item">
       <button class="faq-item__question" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
         Funciona pra quem está começando a amamentar agora?
@@ -369,7 +384,7 @@ src="https://www.facebook.com/tr?id=2623876375001335&ev=PageView&noscript=1"
       </div>
     </div>
   </div>
-  <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta faq__cta">QUERO PRODUZIR MAIS LEITE AGORA</a>
+  <a href="https://pay.kiwify.com.br/8OrDPuA" class="btn btn--cta faq__cta">QUERO MAIS LEITE AGORA</a>
 </section>
 
 </main>
